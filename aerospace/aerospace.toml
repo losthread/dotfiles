@@ -5,7 +5,7 @@ after-login-command = []
 # You can use it to add commands that run after AeroSpace startup.
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
 after-startup-command = [
-  'exec-and-forget ~/.config/borders/start.sh',
+  # 'exec-and-forget ~/.config/borders/start.sh',
   'exec-and-forget sketchybar --config ~/.config/sketchybar/sketchybarrc'
 ]
 
