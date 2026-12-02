@@ -1,21 +1,64 @@
+
 {
-  "$schema": "https://opencode.ai/config.schema.json",
-  "model": "openai/allmodels",
-  "permission": {
-    "edit": "ask",
-    "bash": "ask"
-  },
-  "provider": {
-    "openai": {
-      "options": {
+  "$schema": "https://opencode.ai/config.json",
+
+  "model": "router9/allmodels",
+
+  "permissions": [
+    {
+      "action": "edit",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "ask"
+    }
+  ],
+
+  "providers": {
+    "router9": {
+      "name": "Router9",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
         "baseURL": "http://localhost:20128/v1",
-        "apiKey": "sk-391496b798528bf5-jbzx7v-a0b46421"
+        "apiKey": "{env:ROUTER9_API_KEY}"
       },
       "models": {
         "allmodels": {
-          "maxTokens": 32000,
-          "contextWindow": 1000000
+          "name": "All Models",
+          "modelID": "allmodels",
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 32000
+          }
         }
+      }
+    }
+  },
+
+  "mcp": {
+    "servers": {
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {env:CONTEXT7_API_KEY}"
+        }
+      },
+
+      "playwright": {
+        "type": "local",
+        "command": [
+          "npx",
+          "@playwright/mcp@latest"
+        ]
       }
     }
   }
